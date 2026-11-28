@@ -82,13 +82,13 @@ def sai(labir):
             return True
 
 
-
-while True:
-    labirinto = cria()
-    if (sai(labirinto)):
-        print("\nSaída econtrada!")
-    else:
-        print("\nSem saída!")
-        
-    dnv = input("[press] - Continue\n[0] - Sair\n")
-    if (dnv == '0'): break
+if __name__ == "__main__":
+    while True:
+        labirinto = cria()
+        if (sai(labirinto)):
+            print("\nSaída econtrada!")
+        else:
+            print("\nSem saída!")
+            
+        dnv = input("[press] - Continue\n[0] - Sair\n")
+        if (dnv == '0'): break

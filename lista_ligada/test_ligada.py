@@ -1,4 +1,4 @@
-from lista_ligada import ListaLigada
+from lista_ligada.lista_ligada import ListaLigada
 import pytest
 
 @pytest.fixture
@@ -107,4 +107,4 @@ def test_remover_item_primeir0(lista):
 
 
 if __name__ == "__main__":
-    pytest.main(["-v"])
+    pytest.main([__file__, "-v"])
