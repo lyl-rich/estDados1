@@ -33,7 +33,7 @@ while (tempo < fim or not fila.vazia()):
     for i in range(guiches.capacidade):
         if (guiches.obter(i) == 0 and not fila.vazia()):
             hora_chegada = fila.desenfileirar()     #retorna o tempo que chegou (s)
-            espera += (tempo - hora_chegada) / 60   #/pra minuto
+            espera += (tempo - hora_chegada) / 60   #(agora - hr q chegou) / pra minuto
             guiches.alterar(i, transacao())         #ocupa c/ tempo q vai ficar
             clientes += 1
 
@@ -44,8 +44,8 @@ while (tempo < fim or not fila.vazia()):
 
     tempo += 1
 
-espera_media = espera / clientes if (clientes > 0) else 0
-tempo_extra = (tempo - fim) / 60
+espera_media = espera / clientes if (clientes > 0) else 0   #espera geral / p tds
+tempo_extra = (tempo - fim) / 60        #tempo gasto - fim teórico
 
 print(f"Total de clientes atendidos..: {clientes}")
 print(f"Tempo médio de espera na fila: {espera_media:.1f} min")
