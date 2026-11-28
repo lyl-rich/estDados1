@@ -31,7 +31,7 @@ class Lista:
         Retorna o número guardado em uma determinada posição da lista.
         Caso a posição não exista na lista, retorna None.
         """
-        if (0 <=posicao < self.tamanho):
+        if (0 <= posicao < self.tamanho):
             return self.array[posicao]
         
         return None
@@ -72,4 +72,16 @@ class Lista:
             self.array[self.tamanho] = None
             return True
         
+        return False
+    
+    
+    
+    def alterar(self, posicao, numero):
+        """
+        Substitui o valor em uma posição já existente da lista.
+        Retorna True se a posição for válida, ou False caso contrário.
+        """
+        if 0 <= posicao < self.tamanho:
+            self.array[posicao] = numero
+            return True
         return False

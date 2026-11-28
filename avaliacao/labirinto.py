@@ -6,31 +6,31 @@ import os
 
 
 class Marca(Enum):
-    Livre = " "
-    Parede = "█"    #(ASCII 219)
-    Visitado = "."
-    Beco = "░"      #(ASCII 176)
+    LIVRE = " "
+    PAREDE = "█"    #(ASCII 219)
+    VISITADO = "."
+    BECO = "░"      #(ASCII 176)
 
 def cria():
     n = 15
-    labir = [[Marca.Livre for _ in range(n)] for _ in range(n)]
+    labir = [[Marca.LIVRE for _ in range(n)] for _ in range(n)]
 
 
     for i in range(n):
-        labir[0][i] = Marca.Parede      #cima
-        labir[n-1][i] = Marca.Parede    #baixo
-        labir[i][0] = Marca.Parede      #esquerda
-        labir[i][n-1] = Marca.Parede    #direita
+        labir[0][i] = Marca.PAREDE      #cima
+        labir[n-1][i] = Marca.PAREDE    #baixo
+        labir[i][0] = Marca.PAREDE      #esquerda
+        labir[i][n-1] = Marca.PAREDE    #direita
 
     for i in range(1, n - 1):
         for j in range(1, n - 1):
             if random.randrange(3) == 0:
-                labir[i][j] = Marca.Parede
+                labir[i][j] = Marca.PAREDE
             else:
-                labir[i][j] = Marca.Livre
+                labir[i][j] = Marca.LIVRE
 
-    labir[1][1] = Marca.Livre           #spawn
-    labir[n - 2][n - 1] = Marca.Livre   #saída
+    labir[1][1] = Marca.LIVRE           #spawn
+    labir[n - 2][n - 1] = Marca.LIVRE   #saída
     
     return labir
 
@@ -46,7 +46,7 @@ def exibe(x, y, labir):
             else:
                 linha += labir[i][j].value
         print(linha)
-    sleep(0.2)
+    sleep(0.3)
 
 
 def sai(labir):
@@ -55,25 +55,25 @@ def sai(labir):
     p = Pilha()
     
     while True:
-        labir[i][j] = Marca.Visitado
+        labir[i][j] = Marca.VISITADO
         
         #rato verifica ao redor:
-        if (labir[i][j + 1] == Marca.Livre):    #direita
+        if (labir[i][j + 1] == Marca.LIVRE):    #direita
             p.empilhar((i, j))
             j += 1
-        elif (labir[i + 1][j] == Marca.Livre):  #baixo
+        elif (labir[i + 1][j] == Marca.LIVRE):  #baixo
             p.empilhar((i, j))
             i += 1
-        elif (labir[i][j - 1] == Marca.Livre):  #esquerda
+        elif (labir[i][j - 1] == Marca.LIVRE):  #esquerda
             p.empilhar((i, j))
             j -= 1
-        elif (labir[i - 1][j] == Marca.Livre):  #cima
+        elif (labir[i - 1][j] == Marca.LIVRE):  #cima
             p.empilhar((i, j))
             i -= 1
         elif (p.vazia()):
             return False
         else:
-            labir[i][j] = Marca.Beco
+            labir[i][j] = Marca.BECO
             i, j = p.desempilhar()      #volta
             
         exibe(i, j, labir)
